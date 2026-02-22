@@ -1,0 +1,167 @@
+/* --- Global Reset & Basic Setup --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f3f4f6;
+    color: #1f2937;
+    line-height: 1.6;
+    padding: 2rem;
+}
+
+/* --- Main Layout --- */
+.resume-container {
+    max-width: 900px;
+    margin: 0 auto; /* Center the resume on the screen */
+}
+
+/* --- Reusable Card Style --- */
+.section-card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* --- Header Section Specifics --- */
+.header-section {
+    border-top: 5px solid #2563eb; /* Blue accent line at the top */
+}
+
+.name-title {
+    font-size: 2.5rem;
+    color: #111827;
+    margin-bottom: 0.5rem;
+}
+
+.job-title {
+    font-size: 1.25rem;
+    color: #2563eb;
+    margin-bottom: 1rem;
+}
+
+.contact-info {
+    display: flex;
+    gap: 1.5rem;
+    color: #4b5563;
+    margin-bottom: 1.5rem;
+}
+
+.summary-text {
+    color: #374151;
+}
+
+/* --- Section Typography --- */
+.section-title {
+    font-size: 1.5rem;
+    color: #111827;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+h4 {
+    font-size: 1.1rem;
+    color: #1f2937;
+}
+
+/* --- Grids and Lists --- */
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.bullet-list {
+    list-style-type: disc;
+    margin-left: 1.5rem;
+    color: #4b5563;
+    margin-top: 0.5rem;
+}
+
+.bullet-list li {
+    margin-bottom: 0.25rem;
+}
+
+/* --- Experience & Projects Items --- */
+.experience-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.25rem;
+}
+
+.location {
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+.role-title {
+    font-style: italic;
+    color: #2563eb;
+    margin-bottom: 0.5rem;
+}
+
+.project-item, .education-item {
+    margin-bottom: 1.5rem;
+}
+
+.tech-stack {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin-bottom: 0.5rem;
+}
+
+.margin-bottom-small {
+    margin-bottom: 0.5rem;
+}
+
+/* --- Floating PDF Button --- */
+.pdf-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    transition: background-color 0.3s;
+}
+
+.pdf-btn:hover {
+    background-color: #1d4ed8;
+}
+
+footer {
+    text-align: center;
+    color: #9ca3af;
+    font-size: 0.875rem;
+    padding-bottom: 2rem;
+}
+
+/* --- Print Styles (Crucial for PDF Export) --- */
+@media print {
+    /* Hide the button when printing/saving to PDF */
+    .pdf-btn {
+        display: none;
+    }
+    /* Remove shadows and background colors for clean printing */
+    body {
+        background-color: white;
+        padding: 0;
+    }
+    .section-card {
+        box-shadow: none;
+        padding: 1rem 0;
+        margin-bottom: 1rem;
+        border-bottom: 1px solid #e5e7eb;
+    }
+}

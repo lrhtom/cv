@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tom | Full Stack & AI Developer</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- React 18 CDN -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <!-- Babel Standalone: for in-browser JSX transpilation (no build tool needed) -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Data Layer (plain JS, no JSX — loads fine under file://) -->
+    <script src="script.js"></script>
+</head>
+
+<body>
+
+    <div id="root"></div>
+
+    <!-- React Components (inlined JSX so Babel can transpile without a fetch request) -->
+    <script type="text/babel">
+        // ---- Sub-components ----
+
+        function Header({ personal }) {
+            return (
+                <header className="section-card header-section">
+                    <h1 className="name-title">{personal.name}</h1>
+                    <h2 className="job-title">{personal.role}</h2>
+                    <div className="contact-info">
+                        <p>📍 {personal.location}</p>
+                        <p>📧 {personal.email}</p>
+                        <p>🔗 {personal.github}</p>
+                    </div>
+                    <p className="summary-text">{personal.summary}</p>
+                </header>
+            );
+        }
+
+        function Skills({ skills }) {
+            return (
+                <section className="section-card">
+                    <h3 className="section-title">Technical Skills</h3>
+                    <div className="skills-grid">
+                        {skills.map((skill, i) => (
+                            <div className="skill-category" key={i}>
+                                <h4>{skill.category}</h4>
+                                <p>{skill.items}</p>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+            );
+        }
+
+        function Experience({ experience }) {
+            return (
+                <section className="section-card">
+                    <h3 className="section-title">Work Experience</h3>
+                    {experience.map((exp, i) => (
+                        <div className="experience-item" key={i}>
+                            <div className="experience-header">
+                                <h4>{exp.company}</h4>
+                                <span className="location">{exp.location}</span>
+                            </div>
+                            <p className="role-title">{exp.role}</p>
+                            <ul className="bullet-list">
+                                {exp.details.map((detail, j) => (
+                                    <li key={j}>{detail}</li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
+                </section>
+            );
+        }
+
+        function Projects({ projects }) {
+            return (
+                <section className="section-card">
+                    <h3 className="section-title">Core Projects</h3>
+                    {projects.map((proj, i) => (
+                        <div className="project-item" key={i}>
+                            <h4>{proj.name}</h4>
+                            <p className="tech-stack">Tech Stack: {proj.techStack}</p>
+                            <ul className="bullet-list">
+                                {proj.details.map((detail, j) => (
+                                    <li key={j}>{detail}</li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
+                </section>
+            );
+        }
+
+        function EducationAndAwards({ educationAndAwards }) {
+            return (
+                <section className="section-card">
+                    <h3 className="section-title">Education &amp; Awards</h3>
+                    {educationAndAwards.degrees.map((edu, i) => (
+                        <div className="education-item" key={i}>
+                            <h4>{edu.school}</h4>
+                            <p>{edu.degree}</p>
+                        </div>
+                    ))}
+                    <div className="awards-item">
+                        <h4 className="margin-bottom-small">Top Honors &amp; Achievements</h4>
+                        <ul className="bullet-list">
+                            {educationAndAwards.honors.map((honor, i) => {
+                                const parts = honor.split(' - ');
+                                return (
+                                    <li key={i}>
+                                        <strong>{parts[0]}</strong> - {parts[1]}
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </div>
+                </section>
+            );
+        }
+
+        // ---- Root App ----
+
+        function App() {
+            return (
+                <div className="resume-container">
+                    <button className="pdf-btn" onClick={() => window.print()}>
+                        📄 Export to PDF
+                    </button>
+
+                    <Header personal={resumeData.personal} />
+                    <Skills skills={resumeData.skills} />
+                    <Experience experience={resumeData.experience} />
+                    <Projects projects={resumeData.projects} />
+                    <EducationAndAwards educationAndAwards={resumeData.educationAndAwards} />
+
+                    <footer>
+                        <p>Built with React (CDN) &amp; CSS3. Designed by Tom.</p>
+                    </footer>
+                </div>
+            );
+        }
+
+        // ---- Mount ----
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+
+</body>
+
+</html>
