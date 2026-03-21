@@ -56,7 +56,6 @@ const resumeData = {
             "National 2nd Place (Team) & First Prize - CCCC Group Programming Ladder Tournament (Apr 2024)",
             "National Second Prize (Top 7% Nationwide) - Lanqiao Cup C++ Group B (Jun 2024)",
             "Provincial Second Prize (Top 12% Elite Tier) - Lanqiao Cup C++ Group A (Apr 2025)",
-            "Competitive Programming Rating: 1400-1600 - Codeforces",
             "National First Prize - 'Guoxing Cup' National English Reading Competition (Aug 2024)"
         ]
     }

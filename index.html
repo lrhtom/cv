@@ -5,15 +5,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tom | Full Stack & AI Developer</title>
+    
+    <!-- Modern Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for vibrant icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <link rel="stylesheet" href="style.css">
 
     <!-- React 18 CDN -->
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <!-- Babel Standalone: for in-browser JSX transpilation (no build tool needed) -->
+    <!-- Babel Standalone: for in-browser JSX transpilation -->
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
-    <!-- Data Layer (plain JS, no JSX — loads fine under file://) -->
+    <!-- Data Layer -->
     <script src="script.js"></script>
 </head>
 
@@ -21,19 +30,22 @@
 
     <div id="root"></div>
 
-    <!-- React Components (inlined JSX so Babel can transpile without a fetch request) -->
     <script type="text/babel">
         // ---- Sub-components ----
 
         function Header({ personal }) {
             return (
-                <header className="section-card header-section">
-                    <h1 className="name-title">{personal.name}</h1>
-                    <h2 className="job-title">{personal.role}</h2>
-                    <div className="contact-info">
-                        <p>📍 {personal.location}</p>
-                        <p>📧 {personal.email}</p>
-                        <p>🔗 {personal.github}</p>
+                <header className="section-card header-section fade-in" style={{animationDelay: '0.1s'}}>
+                    <div className="header-content">
+                        <div className="title-group">
+                            <h1 className="name-title">{personal.name}</h1>
+                            <h2 className="job-title">{personal.role}</h2>
+                        </div>
+                        <div className="contact-info">
+                            <a href={`https://maps.google.com/?q=${personal.location}`} target="_blank" rel="noreferrer" className="contact-item"><i className="fas fa-map-marker-alt"></i> {personal.location}</a>
+                            <a href={`mailto:${personal.email}`} className="contact-item"><i className="fas fa-envelope"></i> {personal.email}</a>
+                            <a href={`https://${personal.github}`} target="_blank" rel="noreferrer" className="contact-item"><i className="fab fa-github"></i> {personal.github}</a>
+                        </div>
                     </div>
                     <p className="summary-text">{personal.summary}</p>
                 </header>
@@ -42,13 +54,17 @@
 
         function Skills({ skills }) {
             return (
-                <section className="section-card">
-                    <h3 className="section-title">Technical Skills</h3>
+                <section className="section-card fade-in" style={{animationDelay: '0.2s'}}>
+                    <h3 className="section-title"><i className="fas fa-bolt text-gradient"></i> Technical Skills</h3>
                     <div className="skills-grid">
                         {skills.map((skill, i) => (
                             <div className="skill-category" key={i}>
                                 <h4>{skill.category}</h4>
-                                <p>{skill.items}</p>
+                                <div className="skill-tags">
+                                    {skill.items.split(',').map((item, j) => (
+                                        <span className="skill-tag" key={j}>{item.trim()}</span>
+                                    ))}
+                                </div>
                             </div>
                         ))}
                     </div>
@@ -58,67 +74,82 @@
 
         function Experience({ experience }) {
             return (
-                <section className="section-card">
-                    <h3 className="section-title">Work Experience</h3>
-                    {experience.map((exp, i) => (
-                        <div className="experience-item" key={i}>
-                            <div className="experience-header">
-                                <h4>{exp.company}</h4>
-                                <span className="location">{exp.location}</span>
+                <section className="section-card fade-in" style={{animationDelay: '0.3s'}}>
+                    <h3 className="section-title"><i className="fas fa-briefcase text-gradient"></i> Work Experience</h3>
+                    <div className="timeline">
+                        {experience.map((exp, i) => (
+                            <div className="experience-item timeline-item" key={i}>
+                                <div className="timeline-dot"></div>
+                                <div className="experience-header">
+                                    <h4>{exp.company}</h4>
+                                    <span className="location"><i className="fas fa-location-dot"></i> {exp.location}</span>
+                                </div>
+                                <p className="role-title">{exp.role}</p>
+                                <ul className="bullet-list">
+                                    {exp.details.map((detail, j) => (
+                                        <li key={j}>{detail}</li>
+                                    ))}
+                                </ul>
                             </div>
-                            <p className="role-title">{exp.role}</p>
-                            <ul className="bullet-list">
-                                {exp.details.map((detail, j) => (
-                                    <li key={j}>{detail}</li>
-                                ))}
-                            </ul>
-                        </div>
-                    ))}
+                        ))}
+                    </div>
                 </section>
             );
         }
 
         function Projects({ projects }) {
             return (
-                <section className="section-card">
-                    <h3 className="section-title">Core Projects</h3>
-                    {projects.map((proj, i) => (
-                        <div className="project-item" key={i}>
-                            <h4>{proj.name}</h4>
-                            <p className="tech-stack">Tech Stack: {proj.techStack}</p>
-                            <ul className="bullet-list">
-                                {proj.details.map((detail, j) => (
-                                    <li key={j}>{detail}</li>
-                                ))}
-                            </ul>
-                        </div>
-                    ))}
+                <section className="section-card fade-in" style={{animationDelay: '0.4s'}}>
+                    <h3 className="section-title"><i className="fas fa-laptop-code text-gradient"></i> Core Projects</h3>
+                    <div className="projects-grid">
+                        {projects.map((proj, i) => (
+                            <div className="project-item project-card" key={i}>
+                                <div className="project-header">
+                                    <h4>{proj.name}</h4>
+                                </div>
+                                <p className="tech-stack"><strong>Tech Stack:</strong> {proj.techStack}</p>
+                                <ul className="bullet-list">
+                                    {proj.details.map((detail, j) => (
+                                        <li key={j}>{detail}</li>
+                                    ))}
+                                </ul>
+                            </div>
+                        ))}
+                    </div>
                 </section>
             );
         }
 
         function EducationAndAwards({ educationAndAwards }) {
             return (
-                <section className="section-card">
-                    <h3 className="section-title">Education &amp; Awards</h3>
-                    {educationAndAwards.degrees.map((edu, i) => (
-                        <div className="education-item" key={i}>
-                            <h4>{edu.school}</h4>
-                            <p>{edu.degree}</p>
+                <section className="section-card fade-in" style={{animationDelay: '0.5s'}}>
+                    <div className="edu-awards-grid">
+                        <div className="education-col">
+                            <h3 className="section-title"><i className="fas fa-graduation-cap text-gradient"></i> Education</h3>
+                            {educationAndAwards.degrees.map((edu, i) => (
+                                <div className="education-item" key={i}>
+                                    <h4 className="school-name">{edu.school}</h4>
+                                    <p className="degree-name"><i className="fas fa-certificate"></i> {edu.degree}</p>
+                                </div>
+                            ))}
                         </div>
-                    ))}
-                    <div className="awards-item">
-                        <h4 className="margin-bottom-small">Top Honors &amp; Achievements</h4>
-                        <ul className="bullet-list">
-                            {educationAndAwards.honors.map((honor, i) => {
-                                const parts = honor.split(' - ');
-                                return (
-                                    <li key={i}>
-                                        <strong>{parts[0]}</strong> - {parts[1]}
-                                    </li>
-                                );
-                            })}
-                        </ul>
+                        <div className="awards-col">
+                            <h3 className="section-title"><i className="fas fa-trophy text-gradient"></i> Top Honors</h3>
+                            <ul className="awards-list">
+                                {educationAndAwards.honors.map((honor, i) => {
+                                    const parts = honor.split(' - ');
+                                    return (
+                                        <li key={i} className="award-item">
+                                            <i className="fas fa-star award-icon"></i>
+                                            <div>
+                                                <span className="award-title">{parts[0]}</span>
+                                                {parts[1] && <span className="award-desc"> - {parts[1]}</span>}
+                                            </div>
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                        </div>
                     </div>
                 </section>
             );
@@ -128,20 +159,22 @@
 
         function App() {
             return (
-                <div className="resume-container">
-                    <button className="pdf-btn" onClick={() => window.print()}>
-                        📄 Export to PDF
-                    </button>
+                <div className="resume-wrapper">
+                    <div className="resume-container">
+                        <button className="pdf-btn" onClick={() => window.print()} title="Export to PDF">
+                            <i className="fas fa-print"></i> Export
+                        </button>
 
-                    <Header personal={resumeData.personal} />
-                    <Skills skills={resumeData.skills} />
-                    <Experience experience={resumeData.experience} />
-                    <Projects projects={resumeData.projects} />
-                    <EducationAndAwards educationAndAwards={resumeData.educationAndAwards} />
+                        <Header personal={resumeData.personal} />
+                        <Skills skills={resumeData.skills} />
+                        <Experience experience={resumeData.experience} />
+                        <Projects projects={resumeData.projects} />
+                        <EducationAndAwards educationAndAwards={resumeData.educationAndAwards} />
 
-                    <footer>
-                        <p>Built with React (CDN) &amp; CSS3. Designed by Tom.</p>
-                    </footer>
+                        <footer className="fade-in" style={{animationDelay: '0.6s'}}>
+                            <p>Built with React & Vanilla CSS. Modernized by AI.</p>
+                        </footer>
+                    </div>
                 </div>
             );
         }
@@ -150,7 +183,8 @@
         const root = ReactDOM.createRoot(document.getElementById('root'));
         root.render(<App />);
     </script>
-
 </body>
+
+</html>dy>
 
 </html>
