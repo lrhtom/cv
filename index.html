@@ -31,6 +31,32 @@
     <div id="root"></div>
 
     <script type="text/babel">
+        // ---- Locale Dictionary ----
+        const locales = {
+            en: {
+                exportPdf: "Export to PDF",
+                techSkills: "Technical Skills",
+                workExp: "Work Experience",
+                coreProjects: "Core Projects",
+                techStack: "Tech Stack:",
+                education: "Education",
+                topHonors: "Top Honors",
+                langBtn: "中文",
+                footer: "Built with React & Vanilla CSS. Modernized by AI."
+            },
+            zh: {
+                exportPdf: "导出 PDF",
+                techSkills: "专业技能",
+                workExp: "工作经历",
+                coreProjects: "核心项目",
+                techStack: "技术栈:",
+                education: "教育背景",
+                topHonors: "荣誉奖项",
+                langBtn: "EN",
+                footer: "基于 React 与 Vanilla CSS 构建，由 AI 倾心设计。"
+            }
+        };
+
         // ---- Sub-components ----
 
         function Header({ personal }) {
@@ -52,10 +78,10 @@
             );
         }
 
-        function Skills({ skills }) {
+        function Skills({ skills, t }) {
             return (
                 <section className="section-card fade-in" style={{animationDelay: '0.2s'}}>
-                    <h3 className="section-title"><i className="fas fa-bolt text-gradient"></i> Technical Skills</h3>
+                    <h3 className="section-title"><i className="fas fa-bolt text-gradient"></i> {t.techSkills}</h3>
                     <div className="skills-grid">
                         {skills.map((skill, i) => (
                             <div className="skill-category" key={i}>
@@ -72,10 +98,10 @@
             );
         }
 
-        function Experience({ experience }) {
+        function Experience({ experience, t }) {
             return (
                 <section className="section-card fade-in" style={{animationDelay: '0.3s'}}>
-                    <h3 className="section-title"><i className="fas fa-briefcase text-gradient"></i> Work Experience</h3>
+                    <h3 className="section-title"><i className="fas fa-briefcase text-gradient"></i> {t.workExp}</h3>
                     <div className="timeline">
                         {experience.map((exp, i) => (
                             <div className="experience-item timeline-item" key={i}>
@@ -97,17 +123,17 @@
             );
         }
 
-        function Projects({ projects }) {
+        function Projects({ projects, t }) {
             return (
                 <section className="section-card fade-in" style={{animationDelay: '0.4s'}}>
-                    <h3 className="section-title"><i className="fas fa-laptop-code text-gradient"></i> Core Projects</h3>
+                    <h3 className="section-title"><i className="fas fa-laptop-code text-gradient"></i> {t.coreProjects}</h3>
                     <div className="projects-grid">
                         {projects.map((proj, i) => (
                             <div className="project-item project-card" key={i}>
                                 <div className="project-header">
                                     <h4>{proj.name}</h4>
                                 </div>
-                                <p className="tech-stack"><strong>Tech Stack:</strong> {proj.techStack}</p>
+                                <p className="tech-stack"><strong>{t.techStack}</strong> {proj.techStack}</p>
                                 <ul className="bullet-list">
                                     {proj.details.map((detail, j) => (
                                         <li key={j}>{detail}</li>
@@ -120,12 +146,12 @@
             );
         }
 
-        function EducationAndAwards({ educationAndAwards }) {
+        function EducationAndAwards({ educationAndAwards, t }) {
             return (
                 <section className="section-card fade-in" style={{animationDelay: '0.5s'}}>
                     <div className="edu-awards-grid">
                         <div className="education-col">
-                            <h3 className="section-title"><i className="fas fa-graduation-cap text-gradient"></i> Education</h3>
+                            <h3 className="section-title"><i className="fas fa-graduation-cap text-gradient"></i> {t.education}</h3>
                             {educationAndAwards.degrees.map((edu, i) => (
                                 <div className="education-item" key={i}>
                                     <h4 className="school-name">{edu.school}</h4>
@@ -134,7 +160,7 @@
                             ))}
                         </div>
                         <div className="awards-col">
-                            <h3 className="section-title"><i className="fas fa-trophy text-gradient"></i> Top Honors</h3>
+                            <h3 className="section-title"><i className="fas fa-trophy text-gradient"></i> {t.topHonors}</h3>
                             <ul className="awards-list">
                                 {educationAndAwards.honors.map((honor, i) => {
                                     const parts = honor.split(' - ');
@@ -158,21 +184,34 @@
         // ---- Root App ----
 
         function App() {
+            const [lang, setLang] = React.useState('en');
+            const data = resumeData[lang];
+            const t = locales[lang];
+
+            const toggleLang = () => {
+                setLang(prev => (prev === 'en' ? 'zh' : 'en'));
+            };
+
             return (
                 <div className="resume-wrapper">
                     <div className="resume-container">
-                        <button className="pdf-btn" onClick={() => window.print()} title="Export to PDF">
-                            <i className="fas fa-print"></i> Export
-                        </button>
+                        <div className="top-controls">
+                            <button className="control-btn" onClick={toggleLang} title="Toggle Language">
+                                <i className="fas fa-language"></i> {t.langBtn}
+                            </button>
+                            <button className="control-btn" onClick={() => window.print()} title={t.exportPdf}>
+                                <i className="fas fa-print"></i> {t.exportPdf}
+                            </button>
+                        </div>
 
-                        <Header personal={resumeData.personal} />
-                        <Skills skills={resumeData.skills} />
-                        <Experience experience={resumeData.experience} />
-                        <Projects projects={resumeData.projects} />
-                        <EducationAndAwards educationAndAwards={resumeData.educationAndAwards} />
+                        <Header personal={data.personal} />
+                        <Skills skills={data.skills} t={t} />
+                        <Experience experience={data.experience} t={t} />
+                        <Projects projects={data.projects} t={t} />
+                        <EducationAndAwards educationAndAwards={data.educationAndAwards} t={t} />
 
                         <footer className="fade-in" style={{animationDelay: '0.6s'}}>
-                            <p>Built with React & Vanilla CSS. Modernized by AI.</p>
+                            <p>{t.footer}</p>
                         </footer>
                     </div>
                 </div>
@@ -184,7 +223,5 @@
         root.render(<App />);
     </script>
 </body>
-
-</html>dy>
 
 </html>
